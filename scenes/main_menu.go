@@ -10,6 +10,7 @@ import (
 )
 
 type MenuScene struct {
+	engine.BaseScene
 	Buttons       []*ui.Button
 	FocusedButton int
 }
@@ -18,7 +19,6 @@ func (m *MenuScene) Init() {
 
 	log.Println("-- initializing buttons with font:", game.CurrentGame.Font)
 
-	rl.DrawRectangle(0, 0, 640, 360, rl.DarkGray)
 	m.Buttons = []*ui.Button{
 		ui.NewButton("Start Game", game.CurrentGame.Font, 48, 300, 100, rl.Black, rl.White, engine.Center, rl.Vector2{}),
 		ui.NewButton("Exit", game.CurrentGame.Font, 32, 200, 50, rl.Black, rl.White, engine.Center, rl.Vector2{}),
@@ -32,7 +32,7 @@ func (m *MenuScene) Update() {
 	if rl.IsKeyDown(rl.KeyEnter) {
 		switch m.FocusedButton {
 		case 0:
-			engine.ChangeScene(&GameScene{})
+			engine.ChangeScene(&GameScene{}, engine.TransitionTop)
 		case 1:
 			rl.CloseWindow()
 		}

@@ -1,8 +1,14 @@
 package scenes
 
-import rl "github.com/gen2brain/raylib-go/raylib"
+import (
+	"pixels/engine"
 
-type GameScene struct{}
+	rl "github.com/gen2brain/raylib-go/raylib"
+)
+
+type GameScene struct {
+	engine.BaseScene
+}
 
 func (m *GameScene) Init() {}
 
